@@ -1,15 +1,17 @@
+import { memo } from 'react';
 import styles from './Sidebar.module.css'; 
   
-interface Project { id: string; name: string; color: string; } 
-interface SidebarProps { projects: Project[]; isOpen: boolean; } 
+export interface Project { id: string; name: string; color: string; } 
+interface SidebarProps { projects: Project[]; isOpen: boolean; onRename?: (p: Project) => void; } 
   
-export default function Sidebar({ projects, isOpen }: SidebarProps) { 
+function Sidebar({ projects, isOpen, onRename }: SidebarProps) { 
+  console.log('Sidebar re-render');
   return ( 
     <aside className={`${styles.sidebar} ${isOpen ? styles.open : styles.closed}`}> 
       <h2 className={styles.title}>Mes Projets</h2> 
       <ul className={styles.list}> 
         {projects.map(p => ( 
-          <li key={p.id} className={styles.item}> 
+          <li key={p.id} className={styles.item} onClick={() => onRename && onRename(p)} style={{cursor: 'pointer'}}> 
             <span className={styles.dot} style={{ background: p.color }} /> 
             {p.name} 
           </li> 
@@ -18,3 +20,5 @@ export default function Sidebar({ projects, isOpen }: SidebarProps) {
     </aside> 
   ); 
 } 
+
+export default memo(Sidebar);
